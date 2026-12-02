@@ -5,37 +5,20 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Portal Akademik Siswa - MTsN 1 Ogan Komering Ulu</title>
   <meta name="description" content="Sistem Manajemen Data Akademik MTsN 1 Ogan Komering Ulu">
-  <meta name="keywords" content="mtsn1oku berteknologi, mtsn1oku beriman,mtsn1oku bertaqwa , mtsn1oku, mtsn unggulan, mtsn 1 baturaja, mtsn1 berprestasi, Madrasah Tsanawiyah Negeri 1 oku, baturaja, bbpd mtsn1 oku, ppdb online">
   <link href="https://mtsn1ogankomeringulu.sch.id/images/icon/icon-1761707295-logo1.png" rel="icon">
   <link href="https://mtsn1ogankomeringulu.sch.id/images/icon/icon-1761707295-logo1.png" rel="apple-touch-icon">
   <meta content="#ffffff" name="theme-color"/>
-  <meta property="og:site_name" content="MTsN 1 Ogan Komering Ulu" />
-  <meta property="og:title" content="MTsN 1 Ogan Komering Ulu" />
-  <meta property="og:url" content="https://siswa.mtsn1ogankomeringulu.sch.id/" />
-  <meta property="og:description" content="Sistem Manajemen Data Akademik MTsN 1 Ogan Komering Ulu" /> 
-  <meta property="og:image" content="https://mtsn1ogankomeringulu.sch.id/images/banner/middle_banner-1761713334-taman-mtsn1oku.jpeg" />
-  <meta property="og:locale" content="id_ID" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:description" content="Sistem Manajemen Data Akademik MTsN 1 Ogan Komering Ulu" />
-  <meta name="twitter:title" content="MTsN 1 Ogan Komering Ulu" />
-  <meta name="twitter:site" content="@-" />
+  
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
   
-  <!-- Vendor CSS -->
   <link href="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/bootstrap/css/bootstrap.min.css?v=1796223991" rel="stylesheet">
   <link href="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
   <link href="https://siswa.mtsn1ogankomeringulu.sch.id/assets/css/main.css?v=1796223991" rel="stylesheet">
-  <link href="https://siswa.mtsn1ogankomeringulu.sch.id/assets/css/sweetalert.css" rel="stylesheet">
-  <link rel="manifest" href="https://siswa.mtsn1ogankomeringulu.sch.id/assets/js/manifest.json?v=1796223991" />
   
-  <!-- Tambahan style untuk watermark MTS BAJAKAN (Kedip-kedip) -->
   <style>
+    /* Watermark MTS BAJAKAN (Kedip-kedip) */
     .watermark-bajakan {
       position: fixed;
       top: 50%;
@@ -51,11 +34,9 @@
       text-transform: uppercase;
       font-family: 'Poppins', sans-serif;
       user-select: none;
-      /* Animasi Kedip-kedip */
       animation: kedipBajakan 1.5s infinite alternate;
     }
 
-    /* Keyframes untuk efek kedip (pudar timbul) */
     @keyframes kedipBajakan {
       0% { opacity: 0.1; transform: translate(-50%, -50%) rotate(-30deg) scale(0.98); }
       100% { opacity: 0.6; transform: translate(-50%, -50%) rotate(-30deg) scale(1.02); }
@@ -77,78 +58,84 @@
       font-family: 'Poppins', sans-serif;
     }
 
-    /* Style untuk tombol Sign In Asli */
+    /* Style Tombol Sign In */
     #btn_sign {
       background-color: #0f9d58;
       color: white;
       border: none;
-      padding: 10px;
+      padding: 12px;
       border-radius: 5px;
       font-weight: bold;
+      font-size: 16px;
       transition: 0.3s;
     }
     #btn_sign:hover {
       background-color: #0b6c3d;
     }
+
+    /* Animasi Getar jika ID salah */
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      50% { transform: translateX(10px); }
+      75% { transform: translateX(-10px); }
+      100% { transform: translateX(0); }
+    }
+    .error-shake {
+      animation: shake 0.4s;
+      border: 2px solid red !important;
+    }
+
+    /* Responsif untuk recaptcha */
+    @media only screen and (max-width: 500px) {
+      .g-recaptcha {
+        transform:scale(0.85);
+        transform-origin:0 0;
+      }
+    }
   </style>
+
+  <!-- SCRIPT RESMI GOOGLE RECAPTCHA -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 <body class="index-page">
-	<!-- Watermark MTS BAJAKAN (Kedip-kedip) -->
+	
+	<!-- Watermark MTS BAJAKAN -->
 	<div class="watermark-bajakan">MTS BAJAKAN</div>
 
-	<header id="header" class="header d-none d-flex align-items-center sticky-top py-4 ps-2">
-		<div class="container-fluid container-xl position-relative d-flex align-items-center">
-		  <a href="https://siswa.mtsn1ogankomeringulu.sch.id" class="logo d-flex align-items-center me-auto">MTsN 1 Ogan Komering Ulu</a>		  
-		  <nav id="navmenu" class="navmenu">        
-			<i class="mobile-nav-toggle d-xl-none bi bi-list d-none"></i>
-		  </nav>
-		</div>
-	  </header>
 	<main class="main px-3">  
 		<section id="contact" class="contact section py-3 mt-3 mb-5">
 		  <div class="container position-relative">
 			<div class="row gy-2 gx-0">
 			  <div class="col-lg-4"></div>
 			  <div class="col-lg-4 p-0 text-center">	
-				<a href="https://siswa.mtsn1ogankomeringulu.sch.id" class="logo">
-					<img src="https://mtsn1ogankomeringulu.sch.id/images/icon/icon-1761707295-logo1.png" height="120" alt="MAN 1 OKU">
+				<a href="#" class="logo">
+					<img src="https://mtsn1ogankomeringulu.sch.id/images/icon/icon-1761707295-logo1.png" height="120" alt="Logo MTsN 1 OKU">
 				</a>
 				<h2 class="fs-5 fw-bold mt-3 mb-2"><span class="d-block fs-6">PORTAL AKADEMIK SISWA</span>MTSN 1 OGAN KOMERING ULU</h2>
-				<script src="https://siswa.mtsn1ogankomeringulu.sch.id/assets/js/jquery-3.1.1.min.js"></script>
-				<script src="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/php-email-form/validate.js?v=1796223991"></script>
-				<div class="p-2 mt-4" data-aos="fade-up" data-aos-delay="100">
-					<form role="form" name="form_sign" id="form_sign" class="php-email-form">
-						<div id="boxprocess"></div>
-						<div class="row gy-1" id="boxform">
+				
+				<div class="p-2 mt-4">
+					<form id="form_sign" class="php-email-form">
+						<div class="row gy-1">
+							<!-- HANYA ADA KOLOM ID/ USERNAME -->
 							<div class="col-md-12">
-								<input type="text" name="txt_uname" id="txt_uname" maxlength="18" class="form-control input-lg mb-2" placeholder="Username" required="">
+								<input type="text" name="txt_uname" id="txt_uname" maxlength="18" class="form-control input-lg mb-2" placeholder="Masukkan ID / Username" required="">
 							</div>
-							<div class="col-md-12 mb-3">
-								<input type="password" name="txt_upass" id="txt_upass" maxlength="50" class="form-control input-lg" placeholder="Password" required="">
+							
+							<!-- WIDGET RECAPTCHA ASLI -->
+							<div class="col-md-12 d-flex justify-content-center mt-2">
+								<div class="g-recaptcha" 
+								     data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" 
+								     data-callback="enableSubmit">
+								</div>
 							</div>
-							<div class="col-md-12">
-								<center><div class="g-recaptcha form-field mt-2 w-100" data-sitekey="6LeusforAAAAAEt09qFFn0xPMgV4o39lfcWlv_aD"></div></center>
-							</div>
-							<div class="col-md-12 text-center">
-								<script type="text/javascript" src="https://www.google.com/recaptcha/api.js?hl=id"></script>
-								<button type="submit" name="btn_sign" id="btn_sign" class="w-100 mt-3">Sign in</button>
+							
+							<div class="col-md-12 text-center mt-3">
+								<!-- Tombol disabled dulu sampai captcha dicentang -->
+								<button type="submit" name="btn_sign" id="btn_sign" class="w-100" disabled>Sign in</button>
 							</div>
 						</div>
 					</form>
-					<style>
-					@media only screen and (max-width: 500px) {
-						.g-recaptcha {
-							transform:scale(0.95);
-							transform-origin:0 0;
-						}
-					}
-					@media only screen and (min-width: 500px) {
-						.g-recaptcha {
-							transform:scale(1);
-							transform-origin:0 0;
-						}
-					}
-					</style>
 				</div>
 			  </div>
 			  <div class="col-lg-4"></div>
@@ -157,40 +144,35 @@
 		</section>	
 	</main>  
 
-	<!-- Footer tambahan dengan tulisan MTS BAJAKAN Tahun 2026 -->
 	<footer class="footer-bajakan">
 	  &copy; 2026 MTS BAJAKAN — All Rights Reserved
 	</footer>
 
-	<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-	<div id="preloader"></div>
-	
-	<!-- Vendor JS -->
-	<script src="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-	<script src="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/aos/aos.js"></script>
-	<script src="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/glightbox/js/glightbox.min.js"></script>
-	<script src="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/purecounter/purecounter_vanilla.js"></script>
-	<script src="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/swiper/swiper-bundle.min.js"></script>
-	<script src="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-	<script src="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-	<script src="https://siswa.mtsn1ogankomeringulu.sch.id/assets/js/main.js"></script>
-	<script src="https://siswa.mtsn1ogankomeringulu.sch.id/assets/js/sweetalert.min.js"></script>  
-
-	<!-- SCRIPT TAMBAHAN UNTUK LOGIN & DASHBOARD -->
+	<!-- SCRIPT LOGIKA LOGIN & DASHBOARD -->
 	<script>
+		// Fungsi ini otomatis dipanggil oleh Google jika Captcha sukses dicentang
+		function enableSubmit() {
+			document.getElementById('btn_sign').disabled = false;
+			document.getElementById('btn_sign').style.opacity = "1";
+		}
+
 		document.getElementById('form_sign').addEventListener('submit', function(e) {
-			e.preventDefault(); // Mencegah form reload halaman
+			e.preventDefault(); 
 			
-			// Kredensial Login
-			const validUser = "31324456";
-			const validPass = "31324456";
+			// HANYA ID YANG DIVALIDASI
+			const validID = "31324456";
+			const inputID = document.getElementById('txt_uname').value;
 			
-			const inputUser = document.getElementById('txt_uname').value;
-			const inputPass = document.getElementById('txt_upass').value;
+			// Cek apakah captcha sudah diisi
+			const recaptchaResponse = grecaptcha.getResponse();
+			if(recaptchaResponse.length === 0) {
+				alert("Silakan centang 'I'm not a robot' terlebih dahulu!");
+				return;
+			}
 			
-			if (inputUser === validUser && inputPass === validPass) {
-				// Jika berhasil, arahkan ke halaman dashboard
-				// Kita buat halaman dashboard sederhana secara instan
+			// JIKA ID BENAR
+			if (inputID === validID) {
+				// Tampilan Dashboard
 				document.body.innerHTML = `
 					<div style="background:#0f9d58; color:white; padding:20px; text-align:center;">
 						<h3 class="m-0">MTsN 1 OKU</h3>
@@ -198,10 +180,10 @@
 					</div>
 					<div style="background:#f4f6f9; min-height:100vh; padding:20px;">
 						<div style="background:white; border-radius:15px; padding:20px; display:flex; align-items:center; box-shadow:0 5px 15px rgba(0,0,0,0.05); margin-top:-30px; max-width:800px; margin-left:auto; margin-right:auto;">
-							<div style="width:60px; height:60px; background:#e0e0e0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:bold; margin-right:20px;">MN</div>
+							<div style="width:60px; height:60px; background:#e0e0e0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:bold; margin-right:20px;">Z</div>
 							<div>
-								<h5 class="m-0 fw-bold">HI, MUHAMMAD NAWFAL AL FAQIH</h5>
-								<p class="m-0 text-muted" style="font-size:14px;">0136480599 / VIII / A</p>
+								<h5 class="m-0 fw-bold text-uppercase">HI, ZIMZZ 22A</h5>
+								<p class="m-0 text-muted" style="font-size:14px;">0136480599 / XII / 12 A</p>
 							</div>
 						</div>
 						<div class="container mt-4">
@@ -226,7 +208,7 @@
 					</div>
 				`;
 				
-				// Pastikan watermark dan footer tetap ada
+				// Kembalikan Watermark
 				const wm = document.createElement('div');
 				wm.className = 'watermark-bajakan';
 				wm.innerText = 'MTS BAJAKAN';
@@ -238,8 +220,19 @@
 				document.body.appendChild(ft);
 
 			} else {
-				// Jika gagal
-				alert("Username atau Password Salah!\n\nGunakan: 31324456");
+				// JIKA ID SALAH: TIDAK ADA ALERT/ PESAN ERROR TEKS
+				// Hanya memberikan efek getar (shake) pada kotak input
+				const inputField = document.getElementById('txt_uname');
+				inputField.classList.add('error-shake');
+				
+				// Hapus efek getar setelah 500ms agar bisa dicoba lagi
+				setTimeout(function() {
+					inputField.classList.remove('error-shake');
+				}, 500);
+				
+				// Reset captcha agar harus centang ulang
+				grecaptcha.reset();
+				document.getElementById('btn_sign').disabled = true;
 			}
 		});
 	</script>
