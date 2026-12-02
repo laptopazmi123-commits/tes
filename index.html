@@ -4,18 +4,17 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
   <title>Portal Akademik Siswa - MTsN 1 Ogan Komering Ulu</title>
-  <meta name="description" content="Sistem Manajemen Data Akademik MTsN 1 Ogan Komering Ulu">
   <link href="https://mtsn1ogankomeringulu.sch.id/images/icon/icon-1761707295-logo1.png" rel="icon">
   
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
   
   <link href="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/bootstrap/css/bootstrap.min.css?v=1796223991" rel="stylesheet">
-  <link href="https://siswa.mtsn1ogankomeringulu.sch.id/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="https://siswa.mtsn1ogankomeringulu.sch.id/assets/css/main.css?v=1796223991" rel="stylesheet">
   
   <style>
+    body { font-family: 'Poppins', sans-serif; }
+
     /* Watermark MTS BAJAKAN (Kedip-kedip) */
     .watermark-bajakan {
       position: fixed;
@@ -24,22 +23,22 @@
       transform: translate(-50%, -50%) rotate(-30deg);
       font-size: 80px;
       font-weight: 900;
-      color: rgba(255, 0, 0, 0.2);
+      color: rgba(255, 0, 0, 0.15);
       white-space: nowrap;
       pointer-events: none;
       z-index: 9999;
       letter-spacing: 8px;
       text-transform: uppercase;
-      font-family: 'Poppins', sans-serif;
       user-select: none;
       animation: kedipBajakan 1.5s infinite alternate;
     }
 
     @keyframes kedipBajakan {
       0% { opacity: 0.1; transform: translate(-50%, -50%) rotate(-30deg) scale(0.98); }
-      100% { opacity: 0.6; transform: translate(-50%, -50%) rotate(-30deg) scale(1.02); }
+      100% { opacity: 0.5; transform: translate(-50%, -50%) rotate(-30deg) scale(1.02); }
     }
 
+    /* Footer Bajakan */
     .footer-bajakan {
       position: fixed;
       bottom: 0;
@@ -47,13 +46,12 @@
       width: 100%;
       text-align: center;
       padding: 8px 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.85);
       color: #ff4d4d;
       font-weight: 700;
-      font-size: 12px; /* Dikecilkan sedikit untuk HP */
+      font-size: 12px;
       letter-spacing: 2px;
       z-index: 10000;
-      font-family: 'Poppins', sans-serif;
     }
 
     /* Style Tombol Sign In */
@@ -71,7 +69,7 @@
       background-color: #0b6c3d;
     }
 
-    /* Animasi Getar jika ID/Pass salah */
+    /* Animasi Getar jika salah */
     @keyframes shake {
       0% { transform: translateX(0); }
       25% { transform: translateX(-8px); }
@@ -84,25 +82,41 @@
       border: 2px solid red !important;
     }
 
-    /* MENGHILANGKAN TULISAN MERAH ERROR BAWAAN RECAPTCHA */
-    .g-recaptcha div div div {
-      display: none !important; /* Menyembunyikan kotak error Google */
-    }
-    /* Memastikan kotak recaptcha tetap terlihat */
-    .g-recaptcha iframe {
-      display: block !important;
+    /* ==========================================
+       PERBAIKAN RECAPTCHA (ANTI MIRING & ERROR MERAH)
+       ========================================== */
+    /* 1. Sembunyikan pesan error merah Google dengan aman */
+    .g-recaptcha > div:last-child {
+      display: none !important;
     }
 
-    /* RESPONSIF UNTUK ANDROID/HP */
+    /* 2. Wadah khusus agar recaptcha selalu center */
+    .recaptcha-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin: 10px 0;
+      overflow: hidden; /* Mencegah layar melebar di HP */
+    }
+
+    /* 3. Skala responsif untuk layar HP yang tidak merusak iframe */
+    @media only screen and (max-width: 400px) {
+      .recaptcha-wrapper {
+        transform: scale(0.85);
+        transform-origin: center center; /* Kunci agar tidak geser */
+        height: 70px; /* Sesuaikan tinggi wadah yang mengecil */
+        display: flex;
+        justify-content: center;
+      }
+    }
+
+    /* Responsif Teks untuk Android */
     @media only screen and (max-width: 500px) {
       .watermark-bajakan { font-size: 40px; letter-spacing: 4px; }
-      .g-recaptcha { transform: scale(0.85); transform-origin: 50% 0; display: flex; justify-content: center; }
-      .main { padding-top: 10px !important; }
       h2 { font-size: 1.1rem !important; }
       h2 span { font-size: 0.85rem !important; }
       .logo img { height: 90px !important; }
-      .col-lg-4.p-0 { padding-left: 15px !important; padding-right: 15px !important; }
-      #btn_sign { padding: 10px; font-size: 14px; }
     }
   </style>
 
@@ -115,44 +129,50 @@
 	<div class="watermark-bajakan">MTS BAJAKAN</div>
 
 	<main class="main px-3">  
-		<section id="contact" class="contact section py-2 mt-2 mb-5">
+		<section class="contact section py-2 mt-2 mb-5">
 		  <div class="container position-relative">
 			<div class="row gy-2 gx-0 d-flex justify-content-center">
-			  <div class="col-lg-4 col-md-6 col-12 p-0 text-center">	
+			  
+              <div class="col-lg-4 col-md-6 col-12 p-0 text-center">	
 				<a href="#" class="logo">
 					<img src="https://mtsn1ogankomeringulu.sch.id/images/icon/icon-1761707295-logo1.png" height="120" alt="Logo MTsN 1 OKU">
 				</a>
-				<h2 class="fs-5 fw-bold mt-2 mb-2"><span class="d-block fs-6">PORTAL AKADEMIK SISWA</span>MTSN 1 OGAN KOMERING ULU</h2>
+				<h2 class="fs-5 fw-bold mt-2 mb-2">
+                    <span class="d-block fs-6">PORTAL AKADEMIK SISWA</span>
+                    MTSN 1 OGAN KOMERING ULU
+                </h2>
 				
 				<div class="p-2 mt-2">
-					<form id="form_sign" class="php-email-form">
+					<form id="form_sign">
 						<div class="row gy-1">
 							<!-- KOLOM USERNAME -->
 							<div class="col-12">
-								<input type="text" name="txt_uname" id="txt_uname" maxlength="18" class="form-control input-lg mb-2" placeholder="Username" required="">
+								<input type="text" name="txt_uname" id="txt_uname" maxlength="18" class="form-control mb-2" placeholder="Username" required="">
 							</div>
 							
-							<!-- KOLOM PASSWORD DIMUNCULKAN KEMBALI -->
+							<!-- KOLOM PASSWORD -->
 							<div class="col-12 mb-2">
-								<input type="password" name="txt_upass" id="txt_upass" maxlength="50" class="form-control input-lg" placeholder="Password" required="">
+								<input type="password" name="txt_upass" id="txt_upass" maxlength="50" class="form-control" placeholder="Password" required="">
 							</div>
 							
-							<!-- WIDGET RECAPTCHA ASLI -->
-							<div class="col-12 d-flex justify-content-center mt-1">
-								<div class="g-recaptcha" 
-								     data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" 
-								     data-callback="enableSubmit">
-								</div>
+							<!-- WADAH RECAPTCHA BARU (ANTI MIRING) -->
+							<div class="col-12 recaptcha-container">
+                                <div class="recaptcha-wrapper">
+                                    <div class="g-recaptcha" 
+                                        data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" 
+                                        data-callback="enableSubmit">
+                                    </div>
+                                </div>
 							</div>
 							
-							<div class="col-12 text-center mt-3">
-								<!-- Tombol disabled dulu sampai captcha dicentang -->
+							<div class="col-12 text-center mt-2">
 								<button type="submit" name="btn_sign" id="btn_sign" class="w-100" disabled>Sign in</button>
 							</div>
 						</div>
 					</form>
 				</div>
 			  </div>
+
 			</div>
 		  </div>
 		</section>	
@@ -164,7 +184,6 @@
 
 	<!-- SCRIPT LOGIKA LOGIN & DASHBOARD -->
 	<script>
-		// Fungsi ini otomatis dipanggil oleh Google jika Captcha sukses dicentang
 		function enableSubmit() {
 			document.getElementById('btn_sign').disabled = false;
 			document.getElementById('btn_sign').style.opacity = "1";
@@ -173,23 +192,19 @@
 		document.getElementById('form_sign').addEventListener('submit', function(e) {
 			e.preventDefault(); 
 			
-			// Validasi ID dan Password
 			const validID = "31324456";
-			const validPass = "31324456"; // Anda bisa mengganti sandi di sini
+			const validPass = "31324456"; 
 			
 			const inputID = document.getElementById('txt_uname').value;
 			const inputPass = document.getElementById('txt_upass').value;
 			
-			// Cek apakah captcha sudah diisi
 			const recaptchaResponse = grecaptcha.getResponse();
 			if(recaptchaResponse.length === 0) {
-				alert("Silakan centang 'I'm not a robot' terlebih dahulu!");
-				return;
+				return; // Jika captcha belum dicentang, hentikan proses diam-diam
 			}
 			
 			// JIKA ID DAN PASSWORD BENAR
 			if (inputID === validID && inputPass === validPass) {
-				// Tampilan Dashboard
 				document.body.innerHTML = `
 					<div style="background:#0f9d58; color:white; padding:20px; text-align:center;">
 						<h3 class="m-0">MTsN 1 OKU</h3>
@@ -225,7 +240,6 @@
 					</div>
 				`;
 				
-				// Kembalikan Watermark
 				const wm = document.createElement('div');
 				wm.className = 'watermark-bajakan';
 				wm.innerText = 'MTS BAJAKAN';
@@ -237,7 +251,7 @@
 				document.body.appendChild(ft);
 
 			} else {
-				// JIKA SALAH: Efek getar tanpa pesan error
+				// Jika salah, form bergetar tanpa ada pesan error
 				const inputField = document.getElementById('txt_uname');
 				inputField.classList.add('error-shake');
 				
@@ -245,7 +259,6 @@
 					inputField.classList.remove('error-shake');
 				}, 500);
 				
-				// Reset captcha
 				grecaptcha.reset();
 				document.getElementById('btn_sign').disabled = true;
 			}
